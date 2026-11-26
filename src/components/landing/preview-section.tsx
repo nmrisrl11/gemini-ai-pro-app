@@ -1,3 +1,4 @@
+import "@fontsource/caveat/latin-400.css";
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { Sparkles, X, Globe, Layers, BookOpen, Settings2 } from "lucide-react";
 import { APP_INFO } from "@/constants/app-info";
@@ -199,6 +200,8 @@ export function PreviewSection() {
 										alt={APP_INFO.name}
 										title={APP_INFO.name}
 										draggable={false}
+										loading="lazy"
+										decoding="async"
 										width={160}
 										height={160}
 										className="size-full object-contain drop-shadow-[0_0_25px_rgba(245,158,11,0.35)] drop-shadow-[0_20px_35px_rgba(0,0,0,0.7)] transition-all duration-300 select-none"

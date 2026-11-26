@@ -7,6 +7,7 @@ Google AI Pro Portal provides automated client-side subscription tier configurat
 ## Canonical Resources
 
 - [Companion Web Portal](https://gemini-ai-pro-portal.vercel.app/): Interactive landing page featuring an in-browser extension simulator, visual 24-month stacking timeline, and installation guide.
+- [Google AI Plus Portal](https://gemini-ai-plus-portal.vercel.app/): Sister companion portal for Google AI Plus.
 - [Extension Package v1.0.0](https://download.nmrisrl.dev/google-ai-pro-portal-v1.0.0.zip): Pre-built Chromium extension ZIP archive (Manifest V3) ready for developer-mode installation.
 - [Full Documentation](https://gemini-ai-pro-portal.vercel.app/llms-full.txt): Comprehensive single-file documentation containing full technical specifications, architecture diagrams, stacking logic, and security disclosures.
 - [404 Error Route](https://gemini-ai-pro-portal.vercel.app/404): Client-side fallback route featuring interactive WebGL Grainient background and seamless return navigation.

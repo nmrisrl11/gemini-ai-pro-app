@@ -1,34 +1,57 @@
+import { useEffect, useRef, useState } from "react";
 import { Grainient } from "@/components/ui/grainient";
 import { APP_INFO } from "@/constants/app-info";
 
 const BRAND_GRAINIENT_COLORS = ["#120f17", "#2a0f0a", "#9a3412", "#f97316", "#fed7aa"];
 
 export function DownloadSection() {
+	const sectionRef = useRef<HTMLElement>(null);
+	const [shouldMountShader, setShouldMountShader] = useState(false);
+
+	useEffect(() => {
+		const el = sectionRef.current;
+		if (!el) return;
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (entries.some((entry) => entry.isIntersecting)) {
+					setShouldMountShader(true);
+					observer.disconnect();
+				}
+			},
+			{ rootMargin: "300px" },
+		);
+		observer.observe(el);
+		return () => observer.disconnect();
+	}, []);
+
 	return (
 		<section
+			ref={sectionRef}
 			id="download"
 			onContextMenu={(e) => e.preventDefault()}
 			className="relative -mb-px flex min-h-[70vh] w-full items-center justify-center overflow-hidden bg-background px-4 pt-28 pb-36 sm:px-6 sm:pt-36 sm:pb-48"
 		>
-			{/* Atmospheric Grainient Background */}
+			{/* Atmospheric Grainient Background (mounted lazily when approaching viewport) */}
 			<div className="pointer-events-auto absolute inset-0 z-0">
-				<Grainient
-					colors={BRAND_GRAINIENT_COLORS}
-					angle={180}
-					bands={1}
-					speed={1}
-					flow={0.85}
-					scale={1}
-					softness={1}
-					silk={0.35}
-					grainAmount={0.08}
-					grainSize={1.2}
-					grainAnimated={true}
-					interactive={true}
-					stir={1}
-					clickSwirl={false}
-					intro={false}
-				/>
+				{shouldMountShader && (
+					<Grainient
+						colors={BRAND_GRAINIENT_COLORS}
+						angle={180}
+						bands={1}
+						speed={1}
+						flow={0.85}
+						scale={1}
+						softness={1}
+						silk={0.35}
+						grainAmount={0.08}
+						grainSize={1.2}
+						grainAnimated={true}
+						interactive={true}
+						stir={1}
+						clickSwirl={false}
+						intro={false}
+					/>
+				)}
 			</div>
 
 			{/* Smooth top blend transitioning from the Support section */}
@@ -47,6 +70,8 @@ export function DownloadSection() {
 						alt={APP_INFO.name}
 						title={APP_INFO.name}
 						draggable={false}
+						loading="lazy"
+						decoding="async"
 						width={112}
 						height={112}
 						className="size-full rotate-[-7deg] object-contain drop-shadow-[0_16px_30px_rgba(0,0,0,0.55)] select-none"

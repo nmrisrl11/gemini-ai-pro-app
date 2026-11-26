@@ -533,11 +533,13 @@ function setupGrainientEngine(
 		if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame);
 	}
 
+	const isCoarsePointer = window.matchMedia?.("(pointer: coarse)").matches ?? false;
 	const resize = () => {
 		const s = settingsRef.current;
 		view.width = Math.max(1, container.clientWidth);
 		view.height = Math.max(1, container.clientHeight);
-		view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
+		const maxDpr = isCoarsePointer ? 1 : 1.5;
+		view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, maxDpr);
 		canvas.width = Math.max(1, Math.round(view.width * view.ratio));
 		canvas.height = Math.max(1, Math.round(view.height * view.ratio));
 		const width = Math.max(1, Math.round(canvas.width / 2));
@@ -617,10 +619,11 @@ function setupGrainientEngine(
 	window.addEventListener("pointerdown", onPointerDown, { passive: true });
 	document.documentElement.addEventListener("pointerleave", onPointerLeave);
 	document.addEventListener("visibilitychange", onVisibility);
-	resize();
+	const initialResizeRaf = requestAnimationFrame(resize);
 	wakeRef.current = wake;
 
 	return () => {
+		cancelAnimationFrame(initialResizeRaf);
 		cancelAnimationFrame(raf);
 		wakeRef.current = null;
 		resizeObserver.disconnect();

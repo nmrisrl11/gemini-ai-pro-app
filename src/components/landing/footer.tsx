@@ -88,6 +88,18 @@ export function Footer() {
 							</span>
 							<div className="flex flex-col space-y-2.5 text-xs">
 								<a
+									href={APP_INFO.aiPlusUrl}
+									target="_blank"
+									rel="noreferrer noopener"
+									title={`Visit ${APP_INFO.aiPlusName} in a new tab`}
+									className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+								>
+									<span>{APP_INFO.aiPlusName}</span>
+									<span className="rounded-full bg-primary/15 px-1.5 py-0.5 text-[9.5px] leading-none font-medium text-primary">
+										New
+									</span>
+								</a>
+								<a
 									href={APP_INFO.googleOneUrl}
 									target="_blank"
 									rel="noreferrer noopener"
@@ -158,7 +170,7 @@ export function Footer() {
 
 				{/* Hairline Divider & Bottom Bar */}
 				<div className="mt-14 border-t border-border/40 pt-8 sm:mt-16">
-					<div className="flex flex-col items-start justify-between gap-4 text-[11px] leading-relaxed text-muted-foreground/75 sm:flex-row sm:items-center">
+					<div className="flex flex-col items-start justify-between gap-4 text-[11px] leading-relaxed text-muted-foreground sm:flex-row sm:items-center">
 						<div className="flex flex-col gap-1">
 							<div className="flex flex-wrap items-center gap-x-2 gap-y-1">
 								<span>
@@ -170,7 +182,7 @@ export function Footer() {
 									Google LLC or Alphabet Inc.
 								</span>
 							</div>
-							<span className="text-[10px] text-muted-foreground/60">
+							<span className="text-[10px] text-muted-foreground">
 								Google, Google One, Google Play, and Gemini are trademarks of Google LLC.
 							</span>
 						</div>

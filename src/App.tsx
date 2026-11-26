@@ -1,15 +1,33 @@
-import { DownloadSection } from "@/components/landing/download-section";
-import { FaqSection } from "@/components/landing/faq-section";
+import { AiPlusAnnouncement } from "@/components/landing/ai-plus-announcement";
 import { FloatingNavbar } from "@/components/landing/floating-navbar";
-import { Footer } from "@/components/landing/footer";
 import { Hero } from "@/components/landing/hero";
-import { InstallSection } from "@/components/landing/install-section";
-import { NotFoundPage } from "@/components/landing/not-found-page";
-import { PreviewSection } from "@/components/landing/preview-section";
-import { StackingSection } from "@/components/landing/stacking-section";
-import { SupportSection } from "@/components/landing/support-section";
 import { Analytics } from "@vercel/analytics/react";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
+
+const PreviewSection = lazy(() =>
+	import("@/components/landing/preview-section").then((m) => ({ default: m.PreviewSection })),
+);
+const StackingSection = lazy(() =>
+	import("@/components/landing/stacking-section").then((m) => ({ default: m.StackingSection })),
+);
+const InstallSection = lazy(() =>
+	import("@/components/landing/install-section").then((m) => ({ default: m.InstallSection })),
+);
+const FaqSection = lazy(() =>
+	import("@/components/landing/faq-section").then((m) => ({ default: m.FaqSection })),
+);
+const SupportSection = lazy(() =>
+	import("@/components/landing/support-section").then((m) => ({ default: m.SupportSection })),
+);
+const DownloadSection = lazy(() =>
+	import("@/components/landing/download-section").then((m) => ({ default: m.DownloadSection })),
+);
+const Footer = lazy(() =>
+	import("@/components/landing/footer").then((m) => ({ default: m.Footer })),
+);
+const NotFoundPage = lazy(() =>
+	import("@/components/landing/not-found-page").then((m) => ({ default: m.NotFoundPage })),
+);
 
 function isNonExistentPath(): boolean {
 	const rawPath = window.location.pathname.replace(/\/+$/, "") || "/";
@@ -35,10 +53,10 @@ export function App() {
 
 	if (isNotFound) {
 		return (
-			<>
+			<Suspense fallback={null}>
 				<NotFoundPage onNavigateHome={handleNavigateHome} />
 				<Analytics />
-			</>
+			</Suspense>
 		);
 	}
 
@@ -47,14 +65,19 @@ export function App() {
 			<FloatingNavbar />
 			<main>
 				<Hero />
-				<PreviewSection />
-				<StackingSection />
-				<InstallSection />
-				<FaqSection />
-				<SupportSection />
-				<DownloadSection />
+				<Suspense fallback={null}>
+					<PreviewSection />
+					<StackingSection />
+					<InstallSection />
+					<FaqSection />
+					<SupportSection />
+					<DownloadSection />
+				</Suspense>
 			</main>
-			<Footer />
+			<Suspense fallback={null}>
+				<Footer />
+			</Suspense>
+			<AiPlusAnnouncement />
 			<Analytics />
 		</div>
 	);

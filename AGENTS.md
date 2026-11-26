@@ -26,7 +26,7 @@
   - `name`: `"Google AI Pro Portal"`
   - `shortName`: `"AI Pro Portal"`
   - `version`: `"1.0.0"`
-  - `title`, `tagline`, `description`, `author`, `githubUrl`, `githubReleasesUrl`, `releaseZipUrl`, `appUrl`, `googleOneUrl`, `googlePlaySubsUrl`, `ogImagePath`, `ogImageUrl`, `sitemapUrl`, `robotsUrl`, `llmsUrl`, `llmsFullUrl`.
+  - `title`, `tagline`, `description`, `author`, `githubUrl`, `githubReleasesUrl`, `releaseZipUrl`, `appUrl`, `aiPlusName`, `aiPlusUrl`, `googleOneUrl`, `googlePlaySubsUrl`, `ogImagePath`, `ogImageUrl`, `sitemapUrl`, `robotsUrl`, `llmsUrl`, `llmsFullUrl`.
 - **CRITICAL**: Do **NOT** reintroduce environment variables for static metadata (e.g., `VITE_APP_NAME`).
 
 ### Rule 2.2 — Environment Variables Scope
@@ -232,14 +232,18 @@ gemini-ai-pro-app/
 ├── src/
 │   ├── App.tsx                     # Landing page parent component
 │   ├── main.tsx                    # Landing page React DOM root
-│   ├── index.css                   # Tailwind CSS v4 root stylesheet
+│   ├── index.css                   # Tailwind CSS v4 entry manifest importing modular stylesheets
+│   ├── styles/                     # Modular CSS architecture
+│   │   ├── theme.css               # @theme tokens, custom easing curves, and dark palette
+│   │   ├── base.css                # Base resets, smooth scroll, and custom scrollbars
+│   │   └── interactions.css        # Surface utilities, keyframes, and announcement transitions
 │   ├── constants/
 │   │   ├── app-info.ts             # SINGLE SOURCE OF TRUTH for static app metadata
 │   │   └── offers.ts               # Offer tier definitions, constants, fallback tokens
 │   ├── components/
 │   │   ├── icons.tsx               # Brand SVG icons (GitHub, YouTube)
 │   │   ├── ui/                     # Radix / shadcn accessible primitives
-│   │   └── landing/                # Modular landing page sections (Hero, Preview, Stacking, Install, FAQ, Support, Download, Footer, NotFoundPage)
+│   │   └── landing/                # Modular landing page sections (Hero, AiPlusAnnouncement, Preview, Stacking, Install, FAQ, Support, Download, Footer, NotFoundPage)
 │   └── extension/                  # Manifest V3 Extension Source
 │       ├── components/             # Modular Popup UI components
 │       │   ├── guide-tab.tsx       # Connected timeline 7-step guide

@@ -142,7 +142,7 @@ export function SupportSection() {
 								nmrisrl.dev
 							</a>
 						</div>
-						<span className="font-mono text-[11px] text-muted-foreground/70">
+						<span className="font-mono text-[11px] text-muted-foreground">
 							Landing Page: MIT License &bull; Free Community Tool
 						</span>
 					</div>

@@ -15,6 +15,8 @@ export const APP_INFO = {
 		"https://github.com/nmrisrl11/gemini-ai-pro-app/releases/download/v1.0.0/google-ai-pro-portal-v1.0.0.zip",
 	releaseZipUrl: "https://download.nmrisrl.dev/google-ai-pro-portal-v1.0.0.zip",
 	appUrl: "https://gemini-ai-pro-portal.vercel.app",
+	aiPlusName: "Google AI Plus Portal",
+	aiPlusUrl: "https://gemini-ai-plus-portal.vercel.app",
 	ogImagePath: "/og-image.png",
 	ogImageUrl: "https://gemini-ai-pro-portal.vercel.app/og-image.png",
 	sitemapUrl: "https://gemini-ai-pro-portal.vercel.app/sitemap.xml",

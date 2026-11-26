@@ -97,32 +97,27 @@ export function StackingSection() {
 			const cards = cardRefs.current;
 			if (!cards || cards.length === 0) return;
 
+			// Pass 1: batch all layout reads to prevent forced reflow / layout thrashing
+			const rects = cards.map((card) => (card ? card.getBoundingClientRect() : null));
+
+			// Pass 2: apply all style writes together
 			for (let i = 0; i < cards.length; i++) {
 				const currentCard = cards[i];
-				if (!currentCard) continue;
+				const currentRect = rects[i];
+				if (!currentCard || !currentRect) continue;
 
-				// Next sibling card
-				const nextCard = cards[i + 1];
-				if (!nextCard) {
-					// Last card stays at scale 1
+				const nextRect = rects[i + 1];
+				if (!nextRect) {
 					currentCard.style.transform = "scale(1)";
 					currentCard.style.filter = "brightness(1)";
 					continue;
 				}
 
-				const currentRect = currentCard.getBoundingClientRect();
-				const nextRect = nextCard.getBoundingClientRect();
-
 				const cardHeight = currentRect.height || 360;
-				// Gap from bottom of current card or top of next card
 				const gapToNext = nextRect.top - currentRect.top;
-
-				// Coverage from 0 to 1 as next card pins over this card
 				const coverage = Math.min(Math.max(1 - gapToNext / cardHeight, 0), 1);
 
-				// Scale down subtly from 1 down to ~0.95 as next card stacks on top
 				const scale = 1 - 0.05 * coverage;
-				// Subtly dim the card being covered for physical depth
 				const brightness = 1 - 0.12 * coverage;
 
 				currentCard.style.transform = `scale(${scale.toFixed(4)})`;
@@ -141,8 +136,8 @@ export function StackingSection() {
 
 		window.addEventListener("scroll", onScroll, { passive: true });
 		window.addEventListener("resize", onScroll, { passive: true });
-		// Initial calculation
-		updateCardScales();
+		// Defer initial calculation to next frame to avoid forced reflow during mount
+		onScroll();
 
 		return () => {
 			window.removeEventListener("scroll", onScroll);

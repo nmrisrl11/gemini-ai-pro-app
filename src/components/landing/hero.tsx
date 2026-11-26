@@ -44,6 +44,7 @@ export function Hero() {
 						alt={APP_INFO.name}
 						title={APP_INFO.name}
 						draggable={false}
+						fetchPriority="high"
 						width={160}
 						height={160}
 						className="size-full rotate-[-8deg] object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.55)] select-none"
@@ -79,7 +80,7 @@ export function Hero() {
 						target="_blank"
 						rel="noreferrer noopener"
 						title="View Google AI Pro Portal on GitHub"
-						className="group mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-white/50 transition-colors duration-200 hover:text-white/90 sm:text-[13px]"
+						className="group mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-white/80 transition-colors duration-200 hover:text-white sm:text-[13px]"
 					>
 						<span>Open source on GitHub</span>
 						<ArrowRight

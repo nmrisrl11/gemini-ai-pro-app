@@ -150,7 +150,11 @@ gemini-ai-pro-app/
 ├── src/
 │   ├── App.tsx                     # Landing page main component
 │   ├── main.tsx                    # Landing page entrypoint
-│   ├── index.css                   # Tailwind CSS v4 root stylesheet
+│   ├── index.css                   # Tailwind CSS v4 entry manifest importing modular stylesheets
+│   ├── styles/                     # Modular CSS architecture
+│   │   ├── theme.css               # @theme tokens, custom easing curves, and dark palette
+│   │   ├── base.css                # Base resets, smooth scroll, and custom scrollbars
+│   │   └── interactions.css        # Surface utilities, keyframes, and announcement transitions
 │   ├── constants/
 │   │   ├── app-info.ts             # SINGLE SOURCE OF TRUTH for app metadata & URLs
 │   │   └── offers.ts               # Tier configurations, offer schemas, and constants
@@ -158,6 +162,7 @@ gemini-ai-pro-app/
 │   │   ├── icons.tsx               # Custom SVG brand icons (GitHub, YouTube)
 │   │   ├── ui/                     # shadcn/ui primitives (Button, Badge, Tabs, Dialog, etc.)
 │   │   └── landing/                # Modular landing page sections:
+│   │       ├── ai-plus-announcement.tsx # Session-dismissible floating AI Plus Portal announcement pill
 │   │       ├── floating-navbar.tsx # Scroll-revealed capsule navigation
 │   │       ├── hero.tsx            # Hero section with Grainient WebGL background & CTA
 │   │       ├── preview-section.tsx # Interactive extension sandbox & live simulation
